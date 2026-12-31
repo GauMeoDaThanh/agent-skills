@@ -1,46 +1,46 @@
 # agent-skills
 
-Kho lưu trữ cá nhân các **Agent Skills** chuẩn `SKILL.md` dùng chung cho **Antigravity**, **Claude Code**, và **OpenAI Codex** trên cả **Windows** và **Linux/macOS**.
+Personal repository of reusable **Agent Skills** (`SKILL.md`) for **Antigravity**, **Claude Code**, and **OpenAI Codex**, with cross-platform installers for **Windows** and **Linux/macOS**.
 
-## Danh sách skills
+## Available Skills
 
-| Skill | Mô tả |
+| Skill | Description |
 |---|---|
-| [`buying-research`](skills/buying-research/SKILL.md) | Nghiên cứu mua sắm đối chiếu phản hồi thực tế từ **voz.vn** và **Reddit** theo ngân sách + giá VN, kèm ảnh thật sản phẩm, bảng so sánh ưu/nhược điểm và chốt **Best P/P** (luôn trả lời bằng tiếng Việt). |
+| [`buying-research`](skills/buying-research/SKILL.md) | Researches product purchases by cross-checking real user feedback from **voz.vn** and **Reddit** against your budget and Vietnam street pricing. Includes real product images, pros/cons, and a justified **Best P/P** recommendation (replies in Vietnamese). |
 
-## Đường dẫn cài đặt mặc định
+## Default Install Paths
 
 | Agent | Global | Project (`-Project` / `--project`) |
 |---|---|---|
 | **Antigravity** | `~/.gemini/config/skills/` | `<project>/.agents/skills/` |
 | **Claude Code** | `~/.claude/skills/` | `<project>/.claude/skills/` |
-| **OpenAI Codex** | `$CODEX_HOME/skills/` (hoặc `~/.agents/skills/`) | `<project>/.agents/skills/` |
+| **OpenAI Codex** | `$CODEX_HOME/skills/` (or `~/.agents/skills/`) | `<project>/.agents/skills/` |
 
-*(Lưu ý: khi cài theo project với cả Antigravity + Codex, script tự gộp trùng vì dùng chung `.agents/skills/`.)*
+*(When installing project-locally for both Antigravity and Codex, the scripts automatically deduplicate the shared `.agents/skills/` directory.)*
 
-## Cách cài đặt
+## Usage
 
 ### Windows (PowerShell)
 
-*(Nếu PowerShell báo chặn script, chạy bằng `powershell -ExecutionPolicy Bypass -File .\install.ps1 ...`)*
+*(If PowerShell blocks script execution, run with `powershell -ExecutionPolicy Bypass -File .\install.ps1 ...`.)*
 
 ```powershell
-# Xem danh sách skill
+# List available skills
 .\install.ps1 -List
 
-# Cài tất cả skill cho Antigravity
+# Install all skills for Antigravity
 .\install.ps1 -Antigravity
 
-# Cài 1 skill cụ thể cho Claude Code + Codex (ghi đè nếu đã có)
+# Install a specific skill for Claude Code and Codex (overwrite if present)
 .\install.ps1 -Claude -Codex -Skill buying-research -Force
 
-# Cài cho cả 3 agent dạng symlink/junction (tự đồng bộ khi git pull)
+# Install for all three agents using links (junction/symlink)
 .\install.ps1 -All -Mode link -Force
 
-# Chạy thử không ghi file
+# Preview actions without modifying files
 .\install.ps1 -All -DryRun
 
-# Cài cục bộ vào 1 repo/project
+# Install project-locally into a repository
 .\install.ps1 -Claude -Antigravity -Project C:\path\to\project
 ```
 
@@ -49,26 +49,41 @@ Kho lưu trữ cá nhân các **Agent Skills** chuẩn `SKILL.md` dùng chung ch
 ```bash
 chmod +x ./install.sh
 
-# Xem danh sách skill
+# List available skills
 ./install.sh --list
 
-# Cài tất cả skill cho Antigravity
+# Install all skills for Antigravity
 ./install.sh --antigravity
 
-# Cài 1 skill cụ thể cho Claude Code + Codex (ghi đè nếu đã có)
+# Install a specific skill for Claude Code and Codex (overwrite if present)
 ./install.sh --claude --codex --skill buying-research --force
 
-# Cài cho cả 3 agent dạng symlink (tự đồng bộ khi git pull)
+# Install for all three agents using symlinks
 ./install.sh --all --mode link --force
 
-# Chạy thử không ghi file
+# Preview actions without modifying files
 ./install.sh --all --dry-run
 
-# Cài cục bộ vào 1 repo/project
+# Install project-locally into a repository
 ./install.sh --claude --antigravity --project /path/to/project
 ```
 
-## Thêm skill mới
+## Options Reference
 
-1. Tạo thư mục `skills/<ten-skill>/` chứa file `SKILL.md` (có YAML frontmatter `name` và `description`).
-2. Chạy lại script với flag agent tương ứng (`-Force` / `--force` nếu cập nhật skill đã cài).
+| Windows | Linux/macOS | Purpose |
+|---|---|---|
+| `-Antigravity` | `--antigravity` | Target Antigravity |
+| `-Claude` | `--claude` | Target Claude Code |
+| `-Codex` | `--codex` | Target OpenAI Codex |
+| `-All` | `--all` | Target all three agents |
+| `-Skill <name>` | `--skill <name>` | Install only the named skill (defaults to all) |
+| `-Mode copy\|link` | `--mode copy\|link` | Copy files (default) or link/junction to this repo |
+| `-Project <dir>` | `--project <dir>` | Install into `<dir>` instead of global home paths |
+| `-Force` | `--force` | Overwrite existing skill directories |
+| `-DryRun` | `--dry-run` | Print planned actions without writing files |
+| `-List` | `--list` | List available skills and exit |
+
+## Adding a New Skill
+
+1. Create `skills/<skill-name>/SKILL.md` with YAML frontmatter (`name` and `description`).
+2. Re-run the installer with your target flags (pass `-Force` / `--force` when updating an existing copy).
