@@ -34,24 +34,38 @@ concise question in Vietnamese before running heavy research. If the user gave
 enough context, proceed immediately.
 
 ### 2. Search `voz.vn`, `reddit.com`, and Local Pricing in Parallel
-Batch independent `search_web` calls in the same turn:
-1. **`voz.vn` (local consensus & VN pricing):**
-   - Search with `domain: "voz.vn"` using Vietnamese keywords (e.g., `<category> tầm giá <budget> nên mua`, `<model> đánh giá p/p`, `<model> lỗi`).
+Batch focused `search_web` calls in the same turn—split queries by intent
+instead of using a single vague query:
+
+1. **`voz.vn` (local consensus, defect reports & VN context):**
+   Use `domain: "voz.vn"` with separate focused Vietnamese queries:
+   - `site:voz.vn <category or model> đánh giá`
+   - `site:voz.vn <category or model> lỗi`
+   - `site:voz.vn <category or model> nên mua`
+   *(Prefer concise queries per call so QC/defect threads surface cleanly.)*
 2. **`reddit.com` (long-term feedback & technical depth):**
-   - Search with `domain: "reddit.com"` using English keywords (e.g., `best <category> under $<usd> 2025 2026`, `<model> long term review issues`, `<modelA> vs <modelB>`).
+   Use `domain: "reddit.com"` with focused English queries:
+   - `site:reddit.com best <category> under $<usd> 2025 2026`
+   - `site:reddit.com <model> long term review issues`
+   - `site:reddit.com <modelA> vs <modelB>`
 3. **Current Vietnam street price & availability:**
-   - Run a quick `search_web` query for real VN retail/street prices so picks fit the user's actual budget locally (not just US MSRP).
-4. **Anti-bot / Cloudflare handling:**
-   - Prefer `search_web` first. Only use the `browser` subagent when you need to inspect a specific live product/review page or capture a real product image.
-   - Both `voz.vn` and `reddit.com` can trigger Cloudflare or login walls. **Never** bypass CAPTCHAs or bot challenges—if blocked, stop inspecting that page, note it briefly, and rely on accessible search results or ask the user to paste/screenshot the thread if needed.
+   - Query `<model> giá` (Vietnam retail/street prices) so picks actually fit the stated VND budget locally (not just US MSRP).
+4. **Recency & date tracking:**
+   - Prioritize discussions and prices from the **last 12 months**.
+   - Record the **date or year of each source** when available (electronics revisions and prices shift quickly).
+5. **Anti-bot / Cloudflare handling & strict source honesty:**
+   - Only attribute feedback to **"voz"** when the returned URL is genuinely on `voz.vn`. Search engines sometimes ignore `domain: "voz.vn"` and return other sites—if zero actual `voz.vn` URLs appear, state that honestly instead of labeling non-voz results as voz feedback.
+   - Only use search snippets when a `voz.vn` page cannot be opened, and explicitly say so. **Never** bypass Cloudflare, CAPTCHAs, login walls, or anti-bot challenges.
+   - If an **important `voz.vn` (or Reddit) thread** looks relevant but cannot be opened, include its **exact link** in the final reply and invite the user to paste the text or share screenshots.
+   - Only use the `browser` subagent when inspecting a specific live product/review page or capturing a real product image.
 
 ### 3. Cross-Check & Shortlist (3–5 Options)
 Filter candidates strictly:
 - Keep **3–5 realistic options** actually available in Vietnam within (or very close to) the budget.
 - Drop obsolete models, hype-only picks without owner consensus, or models plagued by severe unresolved QC defects.
-- Explicitly synthesize **both** sources for each pick:
-  - What **voz** highlights (VN price, shop/warranty experience, local preference, common clones/fakes to avoid)
-  - What **Reddit** highlights (technical measurements, multi-month durability, firmware/driver quirks, repairability)
+- Explicitly separate and synthesize **both** sources for each pick:
+  - What **voz** highlights *(only if actual `voz.vn` results/user-pasted content are present)*: VN price, shop/warranty experience, local preference, common clones/fakes to avoid
+  - What **Reddit** highlights: technical measurements, multi-month durability, firmware/driver quirks, repairability
 - Label recurring flaws clearly rather than repeating marketing specs.
 
 ### 4. Gather Real Product Images
@@ -76,13 +90,16 @@ Use this clean, scannable layout:
 3. **Chi tiết từng lựa chọn** (3–5 items):
    - **Real product image** (embedded verified image, or note + official link if unavailable)
    - **Điểm mạnh / Điểm yếu**
-   - **Góc nhìn từ voz** & **Góc nhìn từ Reddit** (with real source URLs from tool output)
+   - **Góc nhìn từ voz** *(chỉ ghi khi có nguồn `voz.vn` thật hoặc nội dung bạn gửi; nếu không lấy được thì nói rõ)* & **Góc nhìn từ Reddit** — kèm **link nguồn và ngày/năm** của từng nguồn nếu có
 4. **Chốt kèo Best P/P & lý do chọn** (+ optional *Tiết kiệm nhất* / *Cố thêm chút*)
 5. **Lưu ý khi mua tại Việt Nam** (exact variant/revision to pick, fake/gray-market traps, warranty tips)
+6. **Thread cần bổ sung (nếu có):** liệt kê link các thread `voz.vn` / Reddit quan trọng nhưng không mở được để người dùng tự xem và dán nội dung nếu muốn phân tích sâu hơn.
 
 ## Verification Checklist
 Before sending the final answer, confirm:
-- [ ] Both `voz.vn` and `reddit.com` were searched (and any blocked/unavailable source is stated honestly).
+- [ ] Split queries were run for `voz.vn` (`đánh giá`, `lỗi`, `nên mua`), `reddit.com`, and VN street prices (`<model> giá`).
+- [ ] Sources from the last 12 months were prioritized, and dates/years are noted when available.
+- [ ] Only genuinely returned `voz.vn` URLs (or user-provided content) are labeled as voz feedback; blocked/unavailable pages are reported honestly with links.
 - [ ] Every price, pro/con, image, and URL came directly from tool output in this session—nothing fabricated.
 - [ ] No AI-generated mockup is passed off as a real product photo.
 - [ ] Best P/P winner is clearly named with concrete reasoning tied to the user's budget.
