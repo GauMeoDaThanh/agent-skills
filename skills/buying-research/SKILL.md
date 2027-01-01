@@ -53,11 +53,14 @@ instead of using a single vague query:
 4. **Recency & date tracking:**
    - Prioritize discussions and prices from the **last 12 months**.
    - Record the **date or year of each source** when available (electronics revisions and prices shift quickly).
-5. **Anti-bot / Cloudflare handling & strict source honesty:**
-   - Only attribute feedback to **"voz"** when the returned URL is genuinely on `voz.vn`. Search engines sometimes ignore `domain: "voz.vn"` and return other sites—if zero actual `voz.vn` URLs appear, state that honestly instead of labeling non-voz results as voz feedback.
-   - Only use search snippets when a `voz.vn` page cannot be opened, and explicitly say so. **Never** bypass Cloudflare, CAPTCHAs, login walls, or anti-bot challenges.
-   - If an **important `voz.vn` (or Reddit) thread** looks relevant but cannot be opened, include its **exact link** in the final reply and invite the user to paste the text or share screenshots.
-   - Only use the `browser` subagent when inspecting a specific live product/review page or capturing a real product image.
+5. **Direct `voz.vn` browsing, Cloudflare handoff & strict source honesty:**
+   - Only attribute feedback to **"voz"** when the returned URL is genuinely on `voz.vn`. Search engines sometimes ignore `domain: "voz.vn"` and return other sites or unattributed summaries—never label those as voz feedback.
+   - When `search_web` returns zero genuine `voz.vn` URLs (or when checking live VN buy/sell listings and recent thread replies), **launch the `browser` subagent** (with `Model: "flash"`) to open `https://voz.vn/search/` and relevant `voz.vn/t/...` threads directly. (Direct thread URLs often load cleanly; `voz.vn/search/` may trigger a Cloudflare check.)
+   - **Never** click through, wait out, or bypass Cloudflare, CAPTCHAs, login walls, or anti-bot challenges. Instruct the `browser` subagent to **pause immediately** if one appears and report the exact paused URL; then ask the user to complete verification or log in directly in the visible browser pane.
+   - Once the user finishes verification, **resume the same `browser` subagent** via `send_message` on its existing `conversationId` (do not start a new subagent) so it continues directly on the verified tab.
+   - When summarizing `voz.vn` marketplace threads: track **Post #1 last-edited date vs. latest reply date**, separate **sold/struck-through** items (`DONE`/`SOLD`/`BAY`/`<s>`) from active stock, flag **barebone vs. full RAM/SSD** total cost, and **never copy personal phone numbers, Zalo IDs, Facebook links, or other private contact info** into the reply.
+   - If a user declines verification or an important `voz.vn` / Reddit thread still cannot be opened, include its **exact link** in the final reply and invite the user to paste the text or share screenshots.
+   - Also use the `browser` subagent when inspecting a specific live product/review page or capturing a real product image.
 
 ### 3. Cross-Check & Shortlist (3–5 Options)
 Filter candidates strictly:
@@ -99,7 +102,8 @@ Use this clean, scannable layout:
 Before sending the final answer, confirm:
 - [ ] Split queries were run for `voz.vn` (`đánh giá`, `lỗi`, `nên mua`), `reddit.com`, and VN street prices (`<model> giá`).
 - [ ] Sources from the last 12 months were prioritized, and dates/years are noted when available.
-- [ ] Only genuinely returned `voz.vn` URLs (or user-provided content) are labeled as voz feedback; blocked/unavailable pages are reported honestly with links.
+- [ ] Only genuinely returned `voz.vn` URLs (via `search_web` or verified `browser` session) or user-provided content are labeled as voz feedback; when `search_web` misses `voz.vn`, the `browser` workflow was used (pausing cleanly for user verification if Cloudflare/login appeared).
+- [ ] No personal phone numbers, Zalo IDs, Facebook links, or private contact info from marketplace threads were copied into the reply; barebone vs. full-build costs and sold items are clearly distinguished.
 - [ ] Every price, pro/con, image, and URL came directly from tool output in this session—nothing fabricated.
 - [ ] No AI-generated mockup is passed off as a real product photo.
 - [ ] Best P/P winner is clearly named with concrete reasoning tied to the user's budget.
