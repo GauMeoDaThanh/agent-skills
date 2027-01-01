@@ -27,7 +27,7 @@ known defects, global alternatives).
 Extract from the user's message:
 - Product category / specific candidate models (if any)
 - Budget range (usually in VND; convert roughly to USD when querying Reddit)
-- Primary use case & must-have constraints (size, wireless, warranty, ecosystem, gaming/work)
+- Primary use case & must-have constraints (e.g., size/fit, material, capacity, compatibility, warranty, intended use)
 
 If either the **product category** or **budget** is completely missing, ask one
 concise question in Vietnamese before running heavy research. If the user gave
@@ -52,7 +52,7 @@ instead of using a single vague query:
    - Query `<model> giá` (Vietnam retail/street prices) so picks actually fit the stated VND budget locally (not just US MSRP).
 4. **Recency & date tracking:**
    - Prioritize discussions and prices from the **last 12 months**.
-   - Record the **date or year of each source** when available (revisions and prices shift quickly).
+   - Record the **date or year of each source** when available (product versions, quality, and prices shift over time).
 5. **Direct `voz.vn` browsing, Cloudflare handoff & strict source honesty:**
    - Only attribute feedback to **"voz"** when the returned URL is genuinely on `voz.vn`. Search engines sometimes ignore domain filters and return other sites or unattributed summaries—never label those as voz feedback.
    - When web search returns zero genuine `voz.vn` URLs (or when checking live VN buy/sell listings and recent thread replies) **and your runtime has an interactive browser tool**, open `https://voz.vn/search/` or relevant `voz.vn/t/...` threads directly in **a single browser session/tab** and reuse that verified tab for follow-up `voz.vn` checks instead of opening parallel tabs.
@@ -71,10 +71,10 @@ instead of using a single vague query:
 ### 3. Cross-Check & Shortlist (3–5 Options)
 Filter candidates strictly:
 - Keep **3–5 realistic options** actually available in Vietnam within (or very close to) the budget.
-- Drop obsolete models, hype-only picks without owner consensus, or models plagued by severe unresolved QC defects.
+- Drop obsolete models, hype-only picks without owner consensus, or items plagued by severe unresolved quality defects.
 - Explicitly separate and synthesize **both** sources for each pick:
-  - What **voz** highlights *(only if actual `voz.vn` results/user-pasted content are present)*: VN price, shop/warranty experience, local preference, common clones/fakes to avoid
-  - What **Reddit** highlights: technical measurements, multi-month durability, firmware/driver quirks, repairability
+  - What **voz** highlights *(only if actual `voz.vn` results/user-pasted content are present)*: VN price, shop/warranty experience, local availability, common fakes/low-quality variants to avoid
+  - What **Reddit** highlights: long-term durability, real-world testing, recurring flaws or maintenance quirks, overall value vs. alternatives
 - Label recurring flaws clearly rather than repeating marketing specs.
 
 ### 4. Gather Real Product Images
@@ -101,7 +101,7 @@ Use this clean, scannable layout:
    - **Điểm mạnh / Điểm yếu**
    - **Góc nhìn từ voz** *(chỉ ghi khi có nguồn `voz.vn` thật hoặc nội dung bạn gửi; nếu không lấy được thì nói rõ)* & **Góc nhìn từ Reddit** — kèm **link nguồn và ngày/năm** của từng nguồn nếu có
 4. **Chốt kèo Best P/P & lý do chọn** (+ optional *Tiết kiệm nhất* / *Cố thêm chút*)
-5. **Lưu ý khi mua tại Việt Nam** (exact variant/revision to pick, new vs. used value gap, fake/gray-market traps, warranty tips)
+5. **Lưu ý khi mua tại Việt Nam** (exact variant/size/version to pick, new vs. used value gap, counterfeit/gray-market traps, warranty/return tips)
 6. **Thread cần bổ sung (nếu có):** liệt kê link các thread `voz.vn` / Reddit quan trọng nhưng không mở được để người dùng tự xem và dán nội dung nếu muốn phân tích sâu hơn.
 
 ## Verification Checklist
